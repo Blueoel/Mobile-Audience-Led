@@ -1,0 +1,36 @@
+{
+  "name": "mobile-audience-led",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @mobile-led/shared-types build && concurrently -n shared,server,admin,participant,twin -c cyan,blue,magenta,green,yellow \"pnpm --filter @mobile-led/shared-types build --watch\" \"pnpm --filter @mobile-led/server dev\" \"pnpm --filter @mobile-led/admin-web dev\" \"pnpm --filter @mobile-led/participant-web dev\" \"pnpm --filter @mobile-led/twin-web dev\"",
+    "build": "pnpm -r build",
+    "build:public": "node scripts/build-public.mjs",
+    "typecheck": "pnpm --filter @mobile-led/shared-types build && pnpm -r typecheck",
+    "test:event": "pnpm --filter @mobile-led/shared-types build && pnpm --filter @mobile-led/server build && node tests/event-timing.mjs",
+    "test:control": "pnpm --filter @mobile-led/shared-types build && pnpm --filter @mobile-led/server build && node tests/control-engine.mjs",
+    "test:twin": "pnpm --filter @mobile-led/shared-types build && node tests/twin-layout.mjs",
+    "test:seats": "pnpm --filter @mobile-led/shared-types build && pnpm --filter @mobile-led/server build && node tests/seat-map.mjs",
+    "test:wave": "pnpm --filter @mobile-led/shared-types build && pnpm --filter @mobile-led/server build && node tests/wave-engine.mjs",
+    "test:frame": "pnpm --filter @mobile-led/shared-types build && pnpm --filter @mobile-led/server build && node tests/frame-engine.mjs",
+    "test:session": "pnpm --filter @mobile-led/shared-types build && pnpm --filter @mobile-led/server build && node tests/session-store.mjs",
+    "test:scenario": "pnpm --filter @mobile-led/shared-types build && pnpm --filter @mobile-led/server build && node tests/scenario-engine.mjs",
+    "test:connections": "node tests/load/connections.mjs",
+    "test:controls": "node tests/load/controls.mjs",
+    "test:twin:load": "node tests/load/twin.mjs",
+    "test:targeted": "node tests/load/targeted-controls.mjs",
+    "test:waves": "node tests/load/waves.mjs",
+    "test:frames": "node tests/load/frames.mjs",
+    "test:scenarios": "node tests/load/scenarios.mjs",
+    "start": "pnpm --filter @mobile-led/server start",
+    "start:public": "node scripts/start-public.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "^5.8.3"
+  }
+}

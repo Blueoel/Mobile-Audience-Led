@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: mobile-audience-led
+    env: node
+    plan: starter
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build:public
+    startCommand: pnpm start:public
+    healthCheckPath: /health/live
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_STATIC_APPS
+        value: "true"
+      - key: CLIENT_ORIGINS
+        value: "*"
+      - key: VITE_EVENT_ID
+        value: launch-2026
+      - key: EVENT_ID
+        value: launch-2026
+      - key: EVENT_NAME
+        value: 새로운 미래를 열어가는 빛
+      - key: EVENT_SUBTITLE
+        value: 2026 출범식 LIGHT SHOW
+      - key: EVENT_WAITING_MESSAGE
+        value: 잠시 후 모든 화면이 하나의 빛으로 연결됩니다.
+      - key: EVENT_DURATION_MS
+        value: "7200000"
+      - key: SEAT_ROWS
+        value: "15"
+      - key: SEAT_COLUMNS
+        value: "20"
+      - key: ALLOW_UNSAFE_SEAT_CODE
+        value: "true"
+      - key: SEAT_TOKEN_SECRET
+        generateValue: true
